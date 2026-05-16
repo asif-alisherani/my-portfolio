@@ -1,0 +1,84 @@
+.navbar {
+  position: fixed; top: 0; width: 100%;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24px 48px; z-index: 10;
+}
+
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 28px; font-weight: 900;
+  color: var(--white); cursor: pointer;
+}
+
+.nav-links {
+  display: flex; gap: 48px; list-style: none;
+}
+
+.nav-links li {
+  position: relative; color: var(--white);
+  font-family: var(--grotesk);
+  font-weight: 700; font-size: 13px;
+  letter-spacing: 3px; cursor: pointer;
+  padding-bottom: 4px;
+}
+
+.nav-links li::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; width: 0; height: 2px;
+  background: var(--white); transition: width 0.3s;
+}
+
+.nav-links li:hover::after,
+.nav-links li.active::after { width: 100%; }
+.nav-links li:hover { opacity: 0.7; }
+.nav-links li.active { opacity: 1; }
+
+.active-dot {
+  position: absolute; top: -6px; right: -8px;
+  width: 6px; height: 6px;
+  background: var(--red); border-radius: 50%;
+}
+
+.mobile-menu-btn {
+  display: none; background: none;
+  border: none; cursor: pointer; z-index: 11;
+}
+
+/* Overlay that blurs the background */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+  z-index: 9;
+}
+
+.mobile-menu {
+  position: fixed; top: 72px; left: 0; right: 0;
+  background: rgba(10,10,10,0.98);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  z-index: 10; padding: 8px 0;
+}
+
+.mobile-link {
+  padding: 16px 24px;
+  font-family: var(--grotesk);
+  font-size: 14px; font-weight: 700;
+  letter-spacing: 3px; color: var(--gray);
+  cursor: pointer; border-left: 3px solid transparent;
+}
+
+.mobile-link:hover, .mobile-link.active {
+  color: var(--white); border-left-color: var(--red);
+}
+
+@media (max-width: 768px) {
+  .navbar { padding: 16px 20px; }
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: block; }
+  .nav-logo { font-size: 24px; }
+}
